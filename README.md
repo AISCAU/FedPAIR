@@ -20,30 +20,30 @@ python -m pip check
 python -c "import torch; print(torch.__version__, torch.version.cuda); assert torch.cuda.is_available(), 'CUDA unavailable'; print(torch.cuda.get_device_name(0))"
 ```
 
-The last command should print `2.7.1+cu118`, `11.8` and your GPU name. Keep `device: cuda` in [config.yaml](config.yaml). If the check fails, follow the [PyTorch installation guide](https://pytorch.org/get-started/locally/) for your GPU and driver before training. FedPAIR falls back to the CPU when CUDA is unavailable.
+The last command should print `2.7.1+cu118`, `11.8` and your GPU name. Keep `device: cuda` in `config.yaml`. If the check fails, follow the [PyTorch installation guide](https://pytorch.org/get-started/locally/) for your GPU and driver before training. FedPAIR falls back to the CPU when CUDA is unavailable.
 
 In each new terminal, run `conda activate fedpair` before preparing data or training.
 
 ### Dependencies
 
-[requirements.txt](requirements.txt) specifies minimum versions. The GPU setup above selects the CUDA builds explicitly.
+`requirements.txt` specifies minimum versions. The GPU setup above selects the CUDA builds explicitly.
 
 ## Quick Start
 
-For this example, set `dataset: MNIST` in [config.yaml](config.yaml). Skip the first command if you have already prepared MNIST.
+For this example, set `dataset: MNIST` in `.yaml`. Skip the first command if you have already prepared MNIST.
 
 ```sh
 python dataset/prepare_mnist.py
 python system/main.py
 ```
 
-All datasets share the training settings in [config.yaml](config.yaml). To switch datasets, change only `dataset` to a value in the table below. After preparing the data, run `python system/main.py` for any dataset.
+All datasets share the training settings in `.yaml`. To switch datasets, change only `dataset` to a value in the table below. After preparing the data, run `python system/main.py` for any dataset.
 
 ## Data Preparation
 
 Run the preparation command for your dataset. The preparation scripts run independently of the training YAML. Each client receives two classes.
 
-| `dataset` in `config.yaml` | Preparation command                       |
+| `dataset` in `.yaml` | Preparation command                       |
 | ------------------------------ | ------------------------------------------ |
 | `MNIST`                      | `python dataset/prepare_mnist.py`        |
 | `CIFAR10`                    | `python dataset/prepare_cifar10.py`      |
