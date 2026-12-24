@@ -1,0 +1,53 @@
+# All datasets use these training settings. Change dataset to switch experiments.
+# Set SEED in the corresponding dataset/prepare_*.py before preparing data.
+# Relative paths below start at the directory containing this file.
+
+# Experiment and data
+dataset: MNIST                 # MNIST, FashionMNIST, CIFAR10, iWildCam
+algorithm: FedPAIR
+fedpair_data_dir: null         # Optional path to an existing prepared split
+num_classes: 10
+goal: test                     # Output file label. Change it to keep earlier runs.
+times: 1
+prev: 0                        # First run index, inclusive
+device: cuda                   # Falls back to cpu if CUDA is unavailable
+device_id: "0"
+model: VGG8                    # VGG8 or CNN
+
+# Federated training
+num_clients: 20 # 50
+global_rounds: 100
+eval_gap: 1                    # Save overall accuracy every N rounds
+join_ratio: 1.0
+random_join_ratio: false
+num_new_clients: 0
+fedpair_join_round: null       # First round for new clients, starting at 1
+
+# Local optimization
+local_epochs: 2
+batch_size: 128
+local_learning_rate: 0.005
+learning_rate_decay: false
+learning_rate_decay_gamma: 0.99
+few_shot: 0                    # 0 uses all available local training samples
+
+# FedPAIR
+fedpair_gamma: 0               # Base model synchronization threshold
+fedpair_tau: 0.5               # Local applicability threshold
+fedpair_lar_dropout: 0.1
+sigma: 1.0                     # Prototype noise standard deviation
+fedpair_server_epochs: 2
+fedpair_server_lr: 0.005
+fedpair_server_eps: 1.0
+
+# Feature extractor pretraining
+fedpair_fext_epochs: 100
+fedpair_fext_lr: 0.001
+fedpair_fext_weight_decay: 0.01
+fedpair_fext_crop_padding: 0.125  # Fraction of the shorter image side
+fedpair_fext_flip_prob: 0.5       # Horizontal flip probability
+fedpair_fext_checkpoint: null     # Optional checkpoint to skip pretraining
+
+# Early stopping
+auto_break: false
+top_cnt: 100                   # Patience in evaluations
